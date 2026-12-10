@@ -2,7 +2,7 @@
 
 Shows a random site tagline on every page load, and optionally keeps rotating it while the page is open. Plain JavaScript, no jQuery.
 
-- **Version:** 0.3
+- **Version:** 3.0
 - **Requires:** WordPress 6.5+, PHP 8.0+
 - **Tested up to:** WordPress 7.1.5
 - **License:** GPL2
@@ -52,7 +52,7 @@ Settings are stored in a single option, `tagline_rotator`, which is removed on u
 
 ## Changelog
 
-### 0.3
+### 3.0
 - Rewrite from scratch (see above), added the "Keep rotating" setting.
 
 ### 0.1.5 and earlier
