@@ -10,7 +10,11 @@ Author URI: http://arvtard.com
 License: GPL2
 */
 
-wp_enqueue_script("jquery");
+function jtr_enqueue_jquery() {
+	wp_enqueue_script('jquery');
+}
+add_action('wp_enqueue_scripts', 'jtr_enqueue_jquery');
+add_action('admin_enqueue_scripts', 'jtr_enqueue_jquery');
 add_action('admin_menu', 'jtr_AdminMenu');
 
 if (get_option('jtr_taglines')) {
