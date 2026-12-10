@@ -9,7 +9,8 @@
  * Update URI:        false
  * Author:            seefood
  * Author URI:        https://github.com/seefood
- * License:           GPL2
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       tagline-rotator
  *
  * Based on "jQuery Tagline Rotator" 0.1.5 by Arvin Johansson Arbab (http://arvtard.com), GPL2.
