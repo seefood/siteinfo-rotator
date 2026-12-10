@@ -6,6 +6,7 @@
  * Version:           3.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
+ * Update URI:        false
  * Author:            seefood
  * Author URI:        https://github.com/seefood
  * License:           GPL2
@@ -18,7 +19,7 @@ namespace Tagline_Rotator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.3';
+const VERSION = '3.0';
 const OPTION  = 'tagline_rotator';
 
 /**
