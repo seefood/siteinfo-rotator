@@ -1,4 +1,4 @@
-=== Tagline Rotator ===
+=== Siteinfo Rotator ===
 Contributors: seefood
 Tags: tagline, rotator, random, site tagline, slogan
 Requires at least: 6.5
@@ -12,7 +12,7 @@ Shows a random site tagline on every page load, and optionally keeps rotating it
 
 == Description ==
 
-Tagline Rotator wraps your site tagline in a `<span class="tagline-rotator">` and swaps it for a random one from a list you maintain under Settings.
+Siteinfo Rotator wraps your site tagline in a `<span class="siteinfo-rotator">` and swaps it for a random one from a list you maintain under Settings.
 
 * Works with block themes (the Site Tagline block) and classic themes (`bloginfo( 'description' )`). The `<title>`, document head and feeds are left alone.
 * **Page-cache friendly:** the first tagline is also picked in the browser, so a statically cached page still shows a different tagline per visit.
@@ -27,9 +27,9 @@ A rewrite from scratch of "jQuery Tagline Rotator" 0.1.5 by Arvin Johansson Arba
 
 == Installation ==
 
-1. Upload the `tagline-rotator` directory to `/wp-content/plugins/`, or install it from the Plugins screen.
-2. Activate **Tagline Rotator**. If the old jQuery Tagline Rotator is active, deactivate it first.
-3. Go to **Settings > Tagline Rotator** to edit the list and options.
+1. Upload the `siteinfo-rotator` directory to `/wp-content/plugins/`, or install it from the Plugins screen.
+2. Activate **Siteinfo Rotator**. If the old jQuery Tagline Rotator is active, deactivate it first.
+3. Go to **Settings > Siteinfo Rotator** to edit the list and options.
 
 If you used the old plugin, your taglines, delay and fade time are picked up automatically until you first save the new settings page. Nothing is deleted from the old options.
 
@@ -50,7 +50,7 @@ At least two to rotate; one per line, plain text.
 * Seconds between changes: default 10.
 * Fade time in ms: default 300, 0 disables the fade.
 
-Settings are stored in the single option `tagline_rotator`, which is removed on uninstall.
+Settings are stored in the single option `siteinfo_rotator` (settings saved by the earlier `tagline_rotator` build are picked up automatically), which is removed on uninstall.
 
 == Changelog ==
 

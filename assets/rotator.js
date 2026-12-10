@@ -1,6 +1,6 @@
 ( () => {
-	const cfg = window.taglineRotator;
-	const els = document.querySelectorAll( '.tagline-rotator' );
+	const cfg = window.siteinfoRotator;
+	const els = document.querySelectorAll( '.siteinfo-rotator' );
 	if ( ! cfg || ! els.length || cfg.taglines.length < 2 ) return;
 
 	// Fisher-Yates shuffle, done in the browser so page-cached HTML is still random per visit.

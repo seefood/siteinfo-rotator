@@ -1,34 +1,33 @@
 <?php
 /**
- * Plugin Name:       Tagline Rotator
+ * Plugin Name:       Siteinfo Rotator
  * Plugin URI:        https://github.com/seefood/wp-tagline-rotator
  * Description:       Shows a random site tagline on every page load, and optionally keeps rotating it. Vanilla JS, no jQuery. A rewrite of "jQuery Tagline Rotator" by Arvin Johansson Arbab.
  * Version:           3.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
- * Update URI:        false
  * Author:            seefood
  * Author URI:        https://github.com/seefood
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       tagline-rotator
+ * Text Domain:       siteinfo-rotator
  *
  * Based on "jQuery Tagline Rotator" 0.1.5 by Arvin Johansson Arbab (http://arvtard.com), GPL2.
  */
 
-namespace Tagline_Rotator;
+namespace Siteinfo_Rotator;
 
 defined( 'ABSPATH' ) || exit;
 
 const VERSION = '3.0';
-const OPTION  = 'tagline_rotator';
+const OPTION  = 'siteinfo_rotator';
 
 /**
  * Settings, with a read-only fallback to the old jQuery Tagline Rotator options
  * so existing taglines carry over without a migration step.
  */
 function settings(): array {
-	$saved = get_option( OPTION );
+	$saved = get_option( OPTION, get_option( 'tagline_rotator' ) ); // Falls back to the pre-rename option.
 	if ( ! is_array( $saved ) ) {
 		$old   = get_option( 'jtr_taglines' );
 		$saved = array(
@@ -60,7 +59,7 @@ function wrap_tagline( $output, $show ) {
 		return $output;
 	}
 	$tagline = pick_tagline();
-	return null === $tagline ? $output : '<span class="tagline-rotator">' . $tagline . '</span>';
+	return null === $tagline ? $output : '<span class="siteinfo-rotator">' . $tagline . '</span>';
 }
 
 /** The block reads the tagline in raw mode, which skips the bloginfo filter, so swap its text here. */
@@ -71,7 +70,7 @@ function wrap_tagline_block( $html ) {
 	}
 	return preg_replace_callback(
 		'#(<(p|h[1-6]|div)\b[^>]*>)(.*?)(</\2>)#s',
-		fn( $m ) => $m[1] . '<span class="tagline-rotator">' . $tagline . '</span>' . $m[4],
+		fn( $m ) => $m[1] . '<span class="siteinfo-rotator">' . $tagline . '</span>' . $m[4],
 		$html,
 		1
 	);
@@ -83,15 +82,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		return;
 	}
 	wp_enqueue_script(
-		'tagline-rotator',
+		'siteinfo-rotator',
 		plugins_url( 'assets/rotator.js', __FILE__ ),
 		array(),
 		VERSION,
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
 	wp_add_inline_script(
-		'tagline-rotator',
-		'window.taglineRotator=' . wp_json_encode( array(
+		'siteinfo-rotator',
+		'window.siteinfoRotator=' . wp_json_encode( array(
 			'taglines' => array_values( $s['taglines'] ),
 			'rotate'   => (bool) $s['rotate'],
 			'delay'    => max( 1, (int) $s['delay'] ),
@@ -104,45 +103,45 @@ add_action( 'wp_enqueue_scripts', function () {
 /* -------------------------------------------------------------------- admin */
 
 add_action( 'admin_menu', function () {
-	add_options_page( __( 'Tagline Rotator', 'tagline-rotator' ), __( 'Tagline Rotator', 'tagline-rotator' ), 'manage_options', 'tagline-rotator', __NAMESPACE__ . '\\render_page' );
+	add_options_page( __( 'Siteinfo Rotator', 'siteinfo-rotator' ), __( 'Siteinfo Rotator', 'siteinfo-rotator' ), 'manage_options', 'siteinfo-rotator', __NAMESPACE__ . '\\render_page' );
 } );
 
 add_action( 'admin_init', function () {
-	register_setting( 'tagline_rotator', OPTION, array(
+	register_setting( 'siteinfo_rotator', OPTION, array(
 		'type'              => 'array',
 		'sanitize_callback' => __NAMESPACE__ . '\\sanitize',
 		'default'           => array(),
 	) );
-	add_settings_section( 'main', '', '__return_false', 'tagline-rotator' );
+	add_settings_section( 'main', '', '__return_false', 'siteinfo-rotator' );
 
-	add_settings_field( 'taglines', __( 'Taglines', 'tagline-rotator' ), function () {
+	add_settings_field( 'taglines', __( 'Taglines', 'siteinfo-rotator' ), function () {
 		printf(
 			'<textarea id="tr-taglines" name="%s[taglines]" rows="10" class="large-text">%s</textarea><p class="description">%s</p>',
 			esc_attr( OPTION ),
 			esc_textarea( implode( "\n", settings()['taglines'] ) ),
-			esc_html__( 'One per line, plain text.', 'tagline-rotator' )
+			esc_html__( 'One per line, plain text.', 'siteinfo-rotator' )
 		);
-	}, 'tagline-rotator', 'main', array( 'label_for' => 'tr-taglines' ) );
+	}, 'siteinfo-rotator', 'main', array( 'label_for' => 'tr-taglines' ) );
 
-	add_settings_field( 'rotate', __( 'Keep rotating', 'tagline-rotator' ), function () {
+	add_settings_field( 'rotate', __( 'Keep rotating', 'siteinfo-rotator' ), function () {
 		printf(
 			'<label><input type="checkbox" id="tr-rotate" name="%s[rotate]" value="1" %s> %s</label>',
 			esc_attr( OPTION ),
 			checked( settings()['rotate'], true, false ),
-			esc_html__( 'Change the tagline every few seconds after the page has loaded. If unchecked, a random tagline is picked once per page load.', 'tagline-rotator' )
+			esc_html__( 'Change the tagline every few seconds after the page has loaded. If unchecked, a random tagline is picked once per page load.', 'siteinfo-rotator' )
 		);
-	}, 'tagline-rotator', 'main', array( 'label_for' => 'tr-rotate' ) );
+	}, 'siteinfo-rotator', 'main', array( 'label_for' => 'tr-rotate' ) );
 
 	foreach ( array(
-		'delay' => array( __( 'Seconds between changes (only when rotating)', 'tagline-rotator' ), 1, 3600 ),
-		'fade'  => array( __( 'Fade time (milliseconds, 0 = none)', 'tagline-rotator' ), 0, 5000 ),
+		'delay' => array( __( 'Seconds between changes (only when rotating)', 'siteinfo-rotator' ), 1, 3600 ),
+		'fade'  => array( __( 'Fade time (milliseconds, 0 = none)', 'siteinfo-rotator' ), 0, 5000 ),
 	) as $key => [ $label, $min, $max ] ) {
 		add_settings_field( $key, $label, function () use ( $key, $min, $max ) {
 			printf(
 				'<input type="number" id="tr-%1$s" name="%2$s[%1$s]" value="%3$d" min="%4$d" max="%5$d" class="small-text">',
 				esc_attr( $key ), esc_attr( OPTION ), (int) settings()[ $key ], $min, $max
 			);
-		}, 'tagline-rotator', 'main', array( 'label_for' => 'tr-' . $key ) );
+		}, 'siteinfo-rotator', 'main', array( 'label_for' => 'tr-' . $key ) );
 	}
 } );
 
@@ -165,8 +164,8 @@ function render_page(): void {
 		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 		<form method="post" action="options.php">
 			<?php
-			settings_fields( 'tagline_rotator' );
-			do_settings_sections( 'tagline-rotator' );
+			settings_fields( 'siteinfo_rotator' );
+			do_settings_sections( 'siteinfo-rotator' );
 			submit_button();
 			?>
 		</form>
