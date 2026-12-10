@@ -3,7 +3,7 @@
  * Plugin Name:       Tagline Rotator
  * Plugin URI:        https://github.com/seefood/wp-tagline-rotator
  * Description:       Shows a random site tagline on every page load, and optionally keeps rotating it. Vanilla JS, no jQuery. A rewrite of "jQuery Tagline Rotator" by Arvin Johansson Arbab.
- * Version:           0.3
+ * Version:           3.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            seefood
